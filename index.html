@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ระบบจองคิวเข้าประชุม | โรงเรียน</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+    // แก้ ID ตรงนี้จาก optionSelect เป็น additionalInfo
+    function toggleOtherInput() {
+        const select = document.getElementById("additionalInfo");
+        const otherBox = document.getElementById("otherInputBox");
+        const otherText = document.getElementById("otherText");
+
+        if (select.value === "other") {
+            otherBox.style.display = "block";
+            otherText.required = true;
+        } else {
+            otherBox.style.display = "none";
+            otherText.required = false;
+        }
+    }
+</script>
+
+<body>
+    <div class="container">
+        <aside class="panel-left">
+            <div>
+                <div class="brand">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPAq1pMwudNfIv9Cbbe5zOF1livh6glO0fGg&s"
+                        alt="โลโก้โรงเรียน" class="logo">
+                    <div>
+                        <h1>ระบบจองคิวเข้าประชุม</h1>
+                        <div class="intro">โรงเรียนโชคชัยสามัคคี — การจัดการประชุมอย่างมีประสิทธิภาพ</div>
+                    </div>
+                </div>
+
+                <div class="info-list">
+                    <div class="info-item"><b>ทำงานอย่างไร</b>
+                        <div class="muted">เลือกวันที่ เวลาห้อง และระบุจุดประสงค์ จากนั้นกดส่ง</div>
+                    </div>
+                    <div class="info-item"><b>เวลาเปิดรับจอง</b>
+                        <div class="muted">จันทร์ - ศุกร์ 08:30 - 17:00</div>
+                    </div>
+                    <div class="info-item"><b>เงื่อนไข</b>
+                        <div class="muted">กรอกข้อมูลให้ครบและเลือกห้องที่ยังว่าง</div>
+                    </div>
+                </div>
+                <div class="tip">💡 เคล็ดลับ: จำกัดช่วงเวลาประชุมไม่เกิน 3 ชั่วโมง เพื่อให้เพียงพอต่อผู้ใช้รายอื่น</div>
+            </div>
+
+            <!-- ✅ ปุ่มเมนู -->
+            <div class="menu-btn" id="mainMenuBtn" role="button" tabindex="0">
+                <b>📝 จองคิว</b>
+                <div class="muted">กลับไปหน้าฟอร์มจองห้อง</div>
+            </div>
+
+            <div class="menu-btn" id="calendarMenuBtn" role="button" tabindex="0">
+                <b>📅 เช็คห้องว่าง</b>
+                <div class="muted">ดูปฏิทินการจองห้องประชุม</div>
+            </div>
+
+            <div class="menu-btn" id="statusBtn" role="button" tabindex="0">
+                <b>📊 Status</b>
+                <div class="muted">ดูรายการที่ถูกจองแล้ว</div>
+            </div>
+
+        </aside>
+
+        <main class="panel-right">
+            <!-- ✅ หน้าฟอร์มจอง (เดิม) -->
+            <div id="bookingPage">
+                <h2>ฟอร์มจองคิวการเข้าประชุม</h2>
+
+                <form id="bookingForm">
+                    <div class="row">
+                        <div><label>ชื่อ-สกุล</label><input type="text" id="fullName" placeholder="เช่น นายวุฒิชัย"
+                                required></div>
+                        <div><label>อีเมล / เบอร์ภายใน</label><input type="email" id="email"
+                                placeholder="you@school.ac.th" required></div>
+                    </div>
+
+                    <div class="row">
+                        <div><label>หน่วยงาน / แผนก</label><input type="text" id="department" placeholder="ฝ่ายวิชาการ"
+                                required></div>
+                        <div><label>👥จำนวนผู้เข้าร่วม</label><input type="number" id="participants" min="1" max="200"
+                                required></div>
+                    </div>
+
+                    <div class="row">
+                        <div><label>📅วันที่ต้องการจอง</label><input type="date" id="bookingDate" required></div>
+                        <div><label>⏰เวลาเริ่มต้น</label><input type="time" id="startTime" required></div>
+                    </div>
+
+                    <div class="row">
+                        <div><label>⏰เวลาสิ้นสุด</label><input type="time" id="endTime" required></div>
+                        <div>
+                            <label>☕ช่วงเวลาพัก</label>
+                            <select id="breakTime" required>
+                                <option value="">-- เลือกเวลาพัก --</option>
+                                <option value="10 นาที">10 นาที</option>
+                                <option value="15 นาที">15 นาที</option>
+                                <option value="30 นาที">30 นาที</option>
+                                <option value="60 นาที">1 ชั่วโมง</option>
+                                <option value="ไม่มี">ไม่มี</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>📋วัตถุประสงค์การประชุม</label>
+                        <textarea id="purpose" placeholder="เช่น ประชุมวางแผนงาน หรือ หัวข้อการประชุม"
+                            required></textarea>
+                    </div>
+
+                    <label for="additionalInfo">เลือกตัวเลือก:</label>
+                    <select id="additionalInfo" onchange="toggleOtherInput()">
+                        <option value="">-- รายละเอียดเพิ่มเติม/อุปกรณ์ที่ต้องการ --</option>
+                        <option value="โต๊ะหมู่บูชา">โต๊ะหมู่บูชา</option>
+                        <option value="เครื่องเสียง">เครื่องเสียง</option>
+                        <option value="ไมค์">ไมค์</option>
+                        <option value="แท่นกล่าวรายงาน">แท่นกล่าวรายงาน</option>
+                        <option value="เก้าอี้">เก้าอี้</option>
+                        <option value="โน้ตบุ๊ค">โน้ตบุ๊ค</option>
+                        <option value="จอภาพ">จอภาพ</option>
+                        <option value="เครื่องฉาย">เครื่องฉาย</option>
+                        <option value="other">อื่นๆ</option>
+                    </select>
+
+                    <div id="otherInputBox" style="margin-top: 10px; display: none;">
+                        <label for="otherText">อื่นๆ:</label>
+                        <input type="text" id="otherText" placeholder="กรอกข้อมูลของคุณ">
+                    </div>
+
+                    <div>
+                        <label style="margin-top:10px; display:block;">เลือกห้อง</label>
+                        <div class="select-room">
+                            <div class="room-card"><input type="radio" id="roomA" name="room" value="ห้องประชุม A"
+                                    required><label for="roomA"><strong>ห้อง A</strong></label></div>
+                            <div class="room-card"><input type="radio" id="roomB" name="room"
+                                    value="ห้องประชุม B"><label for="roomB"><strong>ห้อง B</strong></label></div>
+                            <div class="room-card"><input type="radio" id="hall" name="room" value="หอประชุม"><label
+                                    for="hall"><strong>หอประชุม</strong></label></div>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="order-btn">ส่งคำขอจอง</button>
+                        <button type="reset" class="btn-ghost">รีเซ็ต</button>
+                    </div>
+
+                    <div id="statusMessage" class="status-message"></div>
+                    <div id="loading" class="loading">
+                        <div class="spinner"></div>
+                        <p>กำลังส่งข้อมูล...</p>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- ✅ หน้าปฏิทิน (ใหม่) -->
+            <div id="calendarPage" style="display:none;">
+                <h2>📅 เช็คห้องว่าง</h2>
+                <p class="muted">ดูปฏิทินการจองห้องประชุมทั้งหมด</p>
+
+                <div class="calendar-controls">
+                    <button id="prevMonth" class="btn-ghost">◀ เดือนก่อน</button>
+                    <h3 id="currentMonthYear"></h3>
+                    <button id="nextMonth" class="btn-ghost">เดือนถัดไป ▶</button>
+                </div>
+
+                <!-- ตัวกรองห้อง -->
+                <div class="room-filter">
+                    <label><input type="checkbox" id="filterRoomA" checked> ห้อง A</label>
+                    <label><input type="checkbox" id="filterRoomB" checked> ห้อง B</label>
+                    <label><input type="checkbox" id="filterHall" checked> หอประชุม</label>
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div id="bookingDetails" class="booking-details" style="display:none;">
+                    <h3>รายละเอียดการจองวันที่ <span id="selectedDate"></span></h3>
+                    <div id="bookingList"></div>
+                </div>
+
+                <div id="calendarLoading" class="loading" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>กำลังโหลดข้อมูล...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="add.js"></script>
+</body>
+
+</html>
